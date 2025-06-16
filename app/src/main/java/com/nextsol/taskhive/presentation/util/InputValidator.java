@@ -44,4 +44,10 @@ public class InputValidator {
     public static boolean isTeacherValidRegistrationNumber(String regNo) {
         return regNo != null && TEACHER_REG_NO_PATTERN.matcher(regNo.trim().toUpperCase()).matches();
     }
+    public static String getRegNoFromEmail(String email) {
+        if (email != null && email.endsWith("@gmail.com")) {
+            return email.replace("@gmail.com", "");
+        }
+        return email; // fallback if it's not in expected format
+    }
 }

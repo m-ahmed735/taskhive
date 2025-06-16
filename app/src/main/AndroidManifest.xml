@@ -15,6 +15,9 @@
         android:theme="@style/Theme.TaskHive"
         tools:targetApi="31">
         <activity
+            android:name=".presentation.student.SubmitTaskActivity"
+            android:exported="false" />
+        <activity
             android:name=".presentation.teacher.CreateTaskActivity"
             android:exported="false" />
         <activity
@@ -25,12 +28,12 @@
             android:exported="false" />
         <activity
             android:name=".presentation.common.SplashScreenActivity"
-            android:exported="true" >
-        <intent-filter>
-            <action android:name="android.intent.action.MAIN" />
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
 
-            <category android:name="android.intent.category.LAUNCHER" />
-        </intent-filter>
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
         </activity>
         <activity
             android:name=".presentation.student.AnnouncementsActivity"
@@ -64,7 +67,7 @@
             android:exported="false" />
         <activity
             android:name=".presentation.auth.LoginActivity"
-            android:exported="true"/>
+            android:exported="true" />
         <activity
             android:name=".MainActivity"
             android:exported="true" />

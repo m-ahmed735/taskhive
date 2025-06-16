@@ -22,7 +22,7 @@ import com.nextsol.taskhive.presentation.teacher.TeacherDashboardActivity;
 
 public class SplashScreenActivity extends AppCompatActivity {
 
-    private static final int SPLASH_DELAY = 7500; // 2.5 seconds
+    private static final int SPLASH_DELAY = 2500; // 2.5 seconds
     private ActivitySplashScreenBinding binding;
     private FirebaseAuth firebaseAuth;
 
@@ -52,6 +52,8 @@ public class SplashScreenActivity extends AppCompatActivity {
     private void checkUser() {
         FirebaseUser user = firebaseAuth.getCurrentUser();
 
+        startActivity(new Intent(this, LoginActivity.class));
+        /*
         if (user != null && user.getEmail() != null) {
             String email = user.getEmail().toLowerCase();
 
@@ -64,6 +66,8 @@ public class SplashScreenActivity extends AppCompatActivity {
             // Not logged in
             startActivity(new Intent(this, LoginActivity.class));
         }
+
+         */
 
         finish(); // Close SplashActivity
     }

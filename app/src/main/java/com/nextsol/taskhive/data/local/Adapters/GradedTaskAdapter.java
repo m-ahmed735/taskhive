@@ -86,8 +86,8 @@ public class GradedTaskAdapter extends RecyclerView.Adapter<GradedTaskAdapter.Gr
 
         GradedTaskViewHolder(@NonNull View itemView) {
             super(itemView);
-            textCourseName = itemView.findViewById(R.id.text_course_name_graded);
-            textTaskTitle = itemView.findViewById(R.id.text_task_title_graded);
+       //     textCourseName = itemView.findViewById(R.id.text_course_name_graded);
+         //   textTaskTitle = itemView.findViewById(R.id.text_task_title_graded);
             textGrade = itemView.findViewById(R.id.text_grade);
             textGradedDate = itemView.findViewById(R.id.text_graded_date);
         }

@@ -51,7 +51,7 @@ import com.nextsol.taskhive.presentation.student.fragments.StudentHomeFragment;
 
 public class StudentDashboardActivity extends AppCompatActivity {
 
-    private MaterialToolbar toolbar;
+    private Toolbar toolbar;
     private BottomNavigationView bottomNavigationView;
     private TextView toolbarTitle;
     private ImageView menuIcon, notificationIcon, profileIcon;
@@ -102,7 +102,8 @@ public class StudentDashboardActivity extends AppCompatActivity {
     }
 
     private void setupBottomNavigation() {
-        bottomNavigationView.inflateMenu(R.id.bottom_navigation);
+        loadFragment(new StudentHomeFragment(), "Home");
+      //  bottomNavigationView.inflateMenu(R.id.bott);
         bottomNavigationView.setOnItemSelectedListener(item -> {
             Fragment selectedFragment = null;
             String title = "";
@@ -110,7 +111,7 @@ public class StudentDashboardActivity extends AppCompatActivity {
             int itemId = item.getItemId();
             if (itemId == R.id.nav_home) {
                 selectedFragment = new StudentHomeFragment();
-                title = "Dashboard";
+                title = "Home";
             } else if (itemId == R.id.nav_notifications) {
                 selectedFragment = new NotificationFragment();
                 title = "Notifications";

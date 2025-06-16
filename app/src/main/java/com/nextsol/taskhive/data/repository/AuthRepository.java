@@ -47,6 +47,27 @@ public class AuthRepository {
                 .addOnSuccessListener(unused -> listener.onSuccess())
                 .addOnFailureListener(listener::onFailure);
     }
+    // Fetch user details from Firestore by UID
+    public void getUserDetails(String uid, OnUserDetailsFetchedListener listener) {
+        firestore.collection("users")
+                .document(uid)
+                .get()
+                .addOnSuccessListener(documentSnapshot -> {
+                    if (documentSnapshot.exists()) {
+                        UserModel user = documentSnapshot.toObject(UserModel.class);
+                        listener.onSuccess(user);
+                    } else {
+                        listener.onFailure(new Exception("User data not found"));
+                    }
+                })
+                .addOnFailureListener(listener::onFailure);
+    }
+
+    public interface OnUserDetailsFetchedListener {
+        void onSuccess(UserModel user);
+        void onFailure(Exception e);
+    }
+
 
     public interface OnAuthResultListener {
         void onSuccess(FirebaseUser user);

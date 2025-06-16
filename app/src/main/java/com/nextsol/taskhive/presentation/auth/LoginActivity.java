@@ -27,6 +27,7 @@ import com.nextsol.taskhive.databinding.ActivityStudentDashboardBinding;
 import com.nextsol.taskhive.presentation.common.SignUpRoleSelectionActivity;
 import com.nextsol.taskhive.presentation.student.StudentDashboardActivity;
 import com.nextsol.taskhive.presentation.teacher.TeacherDashboardActivity;
+import com.nextsol.taskhive.presentation.util.SessionManager;
 
 import java.util.Objects;
 
@@ -65,7 +66,6 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
     public void initializeViews()
     {
 
-
         regNoLayout = findViewById(R.id.reg_no_layout);
         passwordLayout = findViewById(R.id.password_layout);
 
@@ -96,6 +96,23 @@ public class LoginActivity extends AppCompatActivity implements View.OnClickList
                 @Override
                 public void onSuccess(FirebaseUser firebaseUser) {
 
+                    String uid = firebaseUser.getUid();
+                    authRepository.getUserDetails(uid, new AuthRepository.OnUserDetailsFetchedListener() {
+                        @Override
+                        public void onSuccess(UserModel user) {
+                            // Store in session
+                            SessionManager sessionManager = new SessionManager(getApplicationContext());
+                            sessionManager.saveSession(user.getUid(), user.getName(), user.getRole());
+
+                            // Navigate to dashboard
+                            navigateToDashboard(user.getRole());
+                        }
+
+                        @Override
+                        public void onFailure(Exception e) {
+                            showSnackBar(rootView, "Failed to load user details: " + e.getMessage());
+                        }
+                    });
                     navigateToDashboard(firebaseUser.getUid());
                 }
 

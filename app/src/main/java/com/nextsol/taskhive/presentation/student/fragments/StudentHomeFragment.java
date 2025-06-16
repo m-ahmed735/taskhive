@@ -24,6 +24,7 @@ import com.nextsol.taskhive.data.local.Models.TaskSubmissionModel;
 import com.nextsol.taskhive.data.repository.SubmissionRepository;
 import com.nextsol.taskhive.data.repository.TaskRepository;
 import com.nextsol.taskhive.data.local.Adapters.TaskAdapter;
+import com.nextsol.taskhive.presentation.student.SubmitTaskActivity;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -64,8 +65,12 @@ public class StudentHomeFragment extends Fragment {
             @Override
             public void onSubmitClicked(TeacherTaskModel task) {
 
-               // Intent intent = new Intent(this,SubmitTaskActivity);
-                //startActivity(intent);
+                Intent intent = new Intent(requireContext(), SubmitTaskActivity.class);
+                intent.putExtra("taskId", task.getTaskId());
+                intent.putExtra("taskTitle", task.getTitle());
+                intent.putExtra("className", task.getClassName());
+                intent.putExtra("teacherId", task.getTeacherId());
+                startActivity(intent);
                 // Open submission dialog/fragment/activity here
             }
         });
