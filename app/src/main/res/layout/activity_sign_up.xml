@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".presentation.auth.SignUpActivity">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/login_form_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        >
+        <ImageView
+            android:id="@+id/app_logo"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:src="@drawable/logo"
+
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            />
+        <TextView
+            android:id="@+id/sign_up_heading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="24sp"
+            android:fontFamily="@font/abeezee"
+
+            android:textColor="@color/primary_color"
+            android:text="Let's create a new account!"
+            app:layout_constraintTop_toBottomOf="@id/app_logo"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_margin="28dp"
+            />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/reg_no_layout"
+            android:layout_width="@dimen/input_field_width"
+            android:layout_height="wrap_content"
+            android:hint="@string/registration_no"
+            app:boxCornerRadiusTopStart="@dimen/input_field_corner_radius"
+            app:boxCornerRadiusTopEnd="@dimen/input_field_corner_radius"
+            app:boxCornerRadiusBottomStart="@dimen/input_field_corner_radius"
+            app:boxCornerRadiusBottomEnd="@dimen/input_field_corner_radius"
+
+            android:layout_marginStart="@dimen/input_field_start_margin"
+            android:layout_marginEnd="@dimen/input_field_end_margin"
+            android:layout_marginTop="32dp"
+            android:layout_marginBottom="@dimen/input_field_bottom_margin"
+
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            app:layout_constraintTop_toBottomOf="@id/sign_up_heading"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            >
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/reg_no_edit_text"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fontFamily="@font/roboto_flex"
+                android:inputType="text" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/name_layout"
+            android:layout_width="@dimen/input_field_width"
+            android:layout_height="wrap_content"
+            android:hint="@string/full_name"
+            app:helperText=""
+
+            app:boxCornerRadiusTopStart="@dimen/input_field_corner_radius"
+            app:boxCornerRadiusTopEnd="@dimen/input_field_corner_radius"
+            app:boxCornerRadiusBottomStart="@dimen/input_field_corner_radius"
+            app:boxCornerRadiusBottomEnd="@dimen/input_field_corner_radius"
+
+            android:layout_marginStart="@dimen/input_field_start_margin"
+            android:layout_marginEnd="@dimen/input_field_end_margin"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="@dimen/input_field_bottom_margin"
+
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            app:layout_constraintTop_toBottomOf="@id/reg_no_layout"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            >
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/name_edit_text"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:inputType="textPersonName"
+                android:fontFamily="@font/roboto_flex"
+                />
+
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/gmail_layout"
+            android:layout_width="@dimen/input_field_width"
+            android:layout_height="wrap_content"
+            android:hint="@string/email_address"
+            app:helperText=""
+
+            app:boxCornerRadiusTopStart="@dimen/input_field_corner_radius"
+            app:boxCornerRadiusTopEnd="@dimen/input_field_corner_radius"
+            app:boxCornerRadiusBottomStart="@dimen/input_field_corner_radius"
+            app:boxCornerRadiusBottomEnd="@dimen/input_field_corner_radius"
+
+            android:layout_marginStart="@dimen/input_field_start_margin"
+            android:layout_marginEnd="@dimen/input_field_end_margin"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="@dimen/input_field_bottom_margin"
+
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            app:layout_constraintTop_toBottomOf="@id/name_layout"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            >
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/gmail_edit_text"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:inputType="textEmailAddress"
+                android:fontFamily="@font/roboto_flex"
+                />
+
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/password_layout"
+            android:layout_width="@dimen/input_field_width"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_password"
+            app:helperText=""
+
+            app:boxCornerRadiusTopStart="@dimen/input_field_corner_radius"
+            app:boxCornerRadiusTopEnd="@dimen/input_field_corner_radius"
+            app:boxCornerRadiusBottomStart="@dimen/input_field_corner_radius"
+            app:boxCornerRadiusBottomEnd="@dimen/input_field_corner_radius"
+
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_marginStart="@dimen/input_field_start_margin"
+            android:layout_marginEnd="@dimen/input_field_end_margin"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="@dimen/input_field_bottom_margin"
+
+            app:layout_constraintTop_toBottomOf="@id/gmail_layout"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            >
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/password_edit_text"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:inputType="textPassword"
+                android:fontFamily="@font/roboto_flex"
+                />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/sign_up_button"
+            android:layout_width="@dimen/form_button_width"
+            android:layout_height="60dp"
+            android:layout_marginStart="@dimen/form_button_start_margin"
+            android:layout_marginTop="@dimen/form_button_top_margin"
+            android:layout_marginEnd="@dimen/form_button_end_margin"
+            android:backgroundTint="#F49422"
+            android:fontFamily="@font/roboto_medium"
+            android:text="@string/sign_up"
+            android:textSize="17sp"
+            app:cornerRadius="@dimen/form_button_corner_radius"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/password_layout" />
+
+        <LinearLayout
+            android:id="@+id/option_linear_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="30dp"
+            android:layout_marginEnd="30dp"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            app:layout_constraintTop_toBottomOf="@id/sign_up_button"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            >
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0.8dp"
+                android:background="#A9A8A8"
+                android:layout_weight="0.4"
+
+
+                />
+            <TextView
+                android:id="@+id/or_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#838181"
+                android:textSize="13sp"
+                android:fontFamily="@font/abeezee_italic"
+                android:text="  Don't have an account ?   "
+                android:textAlignment="center"
+
+                />
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0.8dp"
+                android:background="#A9A8A8"
+                android:layout_weight="0.4"
+                android:gravity="center"
+
+                />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/login_option_button"
+            android:layout_width="@dimen/form_button_width"
+            android:layout_height="60dp"
+            android:layout_marginStart="@dimen/form_button_start_margin"
+            android:layout_marginEnd="@dimen/form_button_end_margin"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="@dimen/form_button_bottom_margin"
+            android:textAllCaps="false"
+            android:textSize="15sp"
+            android:letterSpacing="0.04"
+            android:textColor="@color/secondary_color"
+            app:strokeWidth="1dp"
+            android:fontFamily="@font/abeezee_italic"
+            app:strokeColor="@color/secondary_color"
+            android:text="Sign In"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+
+            app:cornerRadius="@dimen/form_button_corner_radius"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/option_linear_layout"
+
+            />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
